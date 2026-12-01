@@ -13,7 +13,8 @@ export function proxy(request: NextRequest) {
   const response = NextResponse.next({ request: { headers: requestHeaders } })
   response.headers.set('Content-Security-Policy', csp)
   response.headers.set('Reporting-Endpoints', 'csp-endpoint="/api/csp-report"')
-  response.headers.set('Cache-Control', 'private, no-store')
+  // Prevent Cloudflare from rewriting email links and injecting a script without the nonce.
+  response.headers.set('Cache-Control', 'private, no-store, no-transform')
   return response
 }
 
