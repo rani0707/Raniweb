@@ -23,7 +23,7 @@
 
 ## 로컬에서 실행
 
-Node.js 26.13.1이 필요합니다. nvm을 사용한다면 프로젝트 폴더에서 `nvm install`과 `nvm use`를 실행하면 됩니다. CI와 Docker 빌드는 npm 12.2.2를 사용합니다.
+Node.js 26.15.1과 npm 12.2.3을 사용합니다. nvm을 사용한다면 프로젝트 폴더에서 `nvm install`과 `nvm use`를 실행하면 됩니다.
 
 ```bash
 git clone https://github.com/rani0707/Raniweb.git
@@ -39,7 +39,7 @@ npm run check
 npm run build
 ```
 
-운영 빌드는 `npm start`로 확인할 수 있습니다. 공개 콘텐츠를 바꿨다면 `npm run build`를 다시 실행합니다.
+운영 빌드는 `npm start`로 실행하며 기본 주소는 `127.0.0.1:3000`입니다. 다른 인터페이스에서 접속하려면 `SERVER_HOST`를 설정합니다. 공개 콘텐츠를 바꿨다면 `npm run build`를 다시 실행합니다.
 
 프로젝트 PNG를 수정한 뒤 `npm run images:optimize`를 실행하면 WebP, Markdown 이미지 경로와 이미지 목록이 갱신되고 이전 WebP가 정리됩니다. `npm run images:optimize -- --check`는 파일을 수정하지 않고 결과를 검사합니다.
 

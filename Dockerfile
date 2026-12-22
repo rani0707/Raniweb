@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1.7
-FROM node:26.13.1-alpine@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5 AS base
+FROM node:26.15.1-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33 AS base
 WORKDIR /app
 ENV NEXT_TELEMETRY_DISABLED=1
 RUN apk upgrade --no-cache
@@ -8,7 +8,7 @@ FROM base AS builder
 ARG TARGETARCH
 COPY package.json package-lock.json ./
 RUN --mount=type=cache,target=/root/.npm \
-    npm install --global npm@12.2.2 --ignore-scripts --no-audit --no-fund && \
+    npm install --global npm@12.2.3 --ignore-scripts --no-audit --no-fund && \
     npm ci --ignore-scripts --no-audit --no-fund --prefer-offline
 COPY . .
 RUN --mount=type=cache,id=raniweb-next-${TARGETARCH},target=/app/.next/cache npm run build

@@ -80,17 +80,17 @@ export default function Header() {
           id="primary-navigation"
           aria-label="주요 메뉴"
           className={`${styles.nav} ${mobileOpen ? styles.mobileOpen : ''}`}
-          onClick={handleNavClick}
         >
           {navItems.map((item) => (
-            <a
+            <Link
               key={item.href}
               href={item.href}
+              prefetch={false}
               className={styles.navLink}
               onClick={handleNavClick}
             >
               {item.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
