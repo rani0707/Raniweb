@@ -28,6 +28,9 @@ Node.js 26.15.1과 npm 12.2.3을 사용합니다. nvm을 사용한다면 프로�
 ```bash
 git clone https://github.com/rani0707/Raniweb.git
 cd Raniweb
+nvm install
+nvm use
+npm install --global npm@12.2.3
 npm ci --ignore-scripts
 npm run dev
 ```
