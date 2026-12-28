@@ -9,7 +9,7 @@ ARG TARGETARCH
 COPY package.json package-lock.json ./
 RUN --mount=type=cache,target=/root/.npm \
     npm install --global npm@12.2.3 --ignore-scripts --no-audit --no-fund && \
-    npm ci --ignore-scripts --no-audit --no-fund --prefer-offline
+    npm ci --engine-strict --ignore-scripts --no-audit --no-fund --prefer-offline
 COPY . .
 RUN --mount=type=cache,id=raniweb-next-${TARGETARCH},target=/app/.next/cache npm run build
 
